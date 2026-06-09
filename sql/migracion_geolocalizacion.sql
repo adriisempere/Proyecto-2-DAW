@@ -85,6 +85,27 @@ SELECT 'Punto Limpio Arganzuela', 'Paseo de la Chopera 41', 'Madrid', 'Madrid', 
        SELECT 1 FROM centro_reciclaje WHERE nombre = 'Punto Limpio Arganzuela'
  );
 
+-- 4) ACCESO DE ADMINISTRADOR PARA LA DEFENSA/EVALUACIÓN -----------------------
+--    Garantiza que existe un administrador con credenciales conocidas para
+--    poder probar el alta/edición de centros y la geocodificación:
+--        email:       admin@greenpoints.com
+--        contraseña:  admin123
+--    El hash es bcrypt (password_hash de PHP). Si el admin ya existe, se
+--    actualiza su contraseña; si no, se crea.
+UPDATE usuario
+   SET password = '$2y$10$l49M8YVRDuOP2sXxJPWtCuM5Ivm1tgotwLDq3kn5n/kGZoEkAIBcy'
+ WHERE email = 'admin@greenpoints.com';
+
+INSERT INTO usuario (nombre, email, password, rol, puntos_totales)
+SELECT 'Administrador', 'admin@greenpoints.com',
+       '$2y$10$l49M8YVRDuOP2sXxJPWtCuM5Ivm1tgotwLDq3kn5n/kGZoEkAIBcy', 'admin', 0
+  FROM DUAL
+ WHERE NOT EXISTS (SELECT 1 FROM usuario WHERE email = 'admin@greenpoints.com');
+
+INSERT INTO admin (id)
+SELECT id FROM usuario WHERE email = 'admin@greenpoints.com'
+   AND id NOT IN (SELECT id FROM admin);
+
 -- ============================================================================
 --  FIN DE LA MIGRACIÓN
 -- ============================================================================

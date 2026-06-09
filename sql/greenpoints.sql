@@ -113,8 +113,8 @@ CREATE TABLE detalle_ranking (
 
 -- Usuario administrador por defecto
 INSERT INTO usuario (nombre, email, password, rol, puntos_totales)
-VALUES ('Administrador', 'admin@greenpoints.com', 
-        '$2y$10$QDwN04j/Nb6XWxjZzUp3EeLwBvT3SO9zebP6LUBdJhFePbNQZXF6i', -- contraseña: admin123
+VALUES ('Administrador', 'admin@greenpoints.com',
+        '$2y$10$l49M8YVRDuOP2sXxJPWtCuM5Ivm1tgotwLDq3kn5n/kGZoEkAIBcy', -- contraseña: admin123
         'admin', 0);
 
 INSERT INTO admin (id)
