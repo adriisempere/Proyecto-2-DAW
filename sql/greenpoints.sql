@@ -49,9 +49,16 @@ CREATE TABLE centro_reciclaje (
   id INT AUTO_INCREMENT PRIMARY KEY,
   nombre VARCHAR(200) NOT NULL,
   direccion TEXT NOT NULL,
-  tipos_residuos VARCHAR(255) NOT NULL,
-  horario VARCHAR(100) NOT NULL,
-  creado_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+  -- Dirección estructurada (módulo de geolocalización)
+  localidad VARCHAR(120) NULL,
+  provincia VARCHAR(120) NULL,
+  codigo_postal VARCHAR(10) NULL,
+  pais VARCHAR(80) NOT NULL DEFAULT 'España',
+  -- Coordenadas geográficas obtenidas vía Nominatim (OpenStreetMap)
+  latitud DECIMAL(10,7) NULL,
+  longitud DECIMAL(10,7) NULL,
+  creado_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  INDEX idx_centro_coords (latitud, longitud)
 );
 
 -- ====================================================
@@ -113,12 +120,14 @@ VALUES ('Administrador', 'admin@greenpoints.com',
 INSERT INTO admin (id)
 SELECT id FROM usuario WHERE email = 'admin@greenpoints.com';
 
--- Centros de reciclaje iniciales
-INSERT INTO centro_reciclaje (nombre, direccion, tipos_residuos, horario)
+-- Centros de reciclaje iniciales (direcciones reales de Madrid con coordenadas)
+INSERT INTO centro_reciclaje
+  (nombre, direccion, localidad, provincia, codigo_postal, pais, latitud, longitud, tipos_residuos, horario)
 VALUES
-('Centro EcoVida', 'Calle Río Verde 12', 'Plástico, Papel, Vidrio', 'L-V 09:00-18:00'),
-('Punto Limpio Norte', 'Av. Montaña 208', 'Plástico, Metal', 'L-S 10:00-14:00'),
-('EcoCentro Sur', 'Camino del Valle 44', 'Vidrio, Papel', 'L-V 08:00-20:00');
+('Punto Limpio Chamberí',   'Calle de Vallehermoso 91',     'Madrid', 'Madrid', '28015', 'España', 40.4395000, -3.7075000, 'Plástico, Papel, Vidrio',        'L-V 09:00-18:00'),
+('Punto Limpio Retiro',     'Avenida de Menéndez Pelayo 1', 'Madrid', 'Madrid', '28009', 'España', 40.4153000, -3.6840000, 'Plástico, Metal, Vidrio',        'L-S 10:00-14:00'),
+('Ecocentro Tetuán',        'Calle de Bravo Murillo 200',   'Madrid', 'Madrid', '28020', 'España', 40.4576000, -3.6967000, 'Vidrio, Papel',                  'L-V 08:00-20:00'),
+('Punto Limpio Arganzuela', 'Paseo de la Chopera 41',       'Madrid', 'Madrid', '28045', 'España', 40.3925000, -3.6975000, 'Plástico, Papel, Vidrio, Metal', 'L-D 08:00-22:00');
 
 -- ====================================================
 --  TABLAS DE RECOMPENSAS — GreenPoints
