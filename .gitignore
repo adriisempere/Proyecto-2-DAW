@@ -29,3 +29,4 @@ tmp/
 
 # Archivos temporales y backups
 *.zip
+.gstack/

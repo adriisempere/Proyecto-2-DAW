@@ -1134,6 +1134,19 @@ html { scroll-behavior: smooth; }
 </section>
 
 <?php if (isset($_SESSION["usuario_id"])): ?>
+<?php
+    // Variables del panel personalizado: leerlas de la sesión activa
+    // para que el saludo y la cabecera no muestren "Invitado" / 0 puntos.
+    $nombre  = $_SESSION["usuario_nombre"] ?? 'Usuario';
+    $inicial = mb_strtoupper(mb_substr($nombre, 0, 1, 'UTF-8'), 'UTF-8');
+    $puntos  = (int) ($_SESSION["usuario_puntos"] ?? 0);
+    // Nivel calculado por tramos de puntos (mismas reglas que perfil/ranking)
+    if     ($puntos >= 5000) $nivel = 'Eco Maestro';
+    elseif ($puntos >= 2500) $nivel = 'Eco Experto';
+    elseif ($puntos >= 1000) $nivel = 'Eco Avanzado';
+    elseif ($puntos >=  250) $nivel = 'Eco Activo';
+    else                     $nivel = 'Eco Novato';
+?>
 
 <!-- ════════════════════════════════════════════════════════════
      HOME PERSONALIZADO (usuario logueado)
@@ -1377,8 +1390,8 @@ document.addEventListener('DOMContentLoaded', function () {
                         <span class="stat-value">${s.valor}</span>
                         <p class="text-muted fw-medium mb-0">${s.label}</p>
                     </div>
+                </div>
                 `).join('');
-            }
         })
         .catch(() => {
             const row = document.getElementById('statsRow');
@@ -1440,6 +1453,8 @@ document.addEventListener('DOMContentLoaded', function () {
             // En caso de error, mostrar guiones
             ['impactUsuarios','impactKg','impactCanjes','impactCentros'].forEach(id => setText(id, '—'));
         });
+
+});  /* fin del primer handler DOMContentLoaded (estadísticas públicas) */
 
 <?php if (isset($_SESSION["usuario_id"])): ?>
 /* Estadísticas personales y actividad */

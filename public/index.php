@@ -63,8 +63,23 @@ switch ($action) {
     case 'tienda':      
         include __DIR__ . '/../app/views/tienda.php';
         break;
-    case 'mis_canjes':  
+    case 'mis_canjes':
         include __DIR__ . '/../app/views/mis_canjes.php';
+        break;
+    case 'ayuda':
+        include __DIR__ . '/../app/views/ayuda.php';
+        break;
+    case 'faq':
+        include __DIR__ . '/../app/views/faq.php';
+        break;
+    case 'privacidad':
+        include __DIR__ . '/../app/views/privacidad.php';
+        break;
+    case 'terminos':
+        include __DIR__ . '/../app/views/terminos.php';
+        break;
+    case 'contacto':
+        include __DIR__ . '/../app/views/contacto.php';
         break;
     default:
         http_response_code(404);

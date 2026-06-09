@@ -1525,3 +1525,74 @@ svg {
         font-size: 1.25rem;
     }
 }
+
+/* ============================================================
+   Panel autenticado (home logueado)
+   .hero-auth     — banner verde de bienvenida (alto contraste)
+   .welcome-avatar — círculo con la inicial del usuario
+   ============================================================ */
+.hero-auth {
+    position: relative;
+    background: linear-gradient(135deg, #0f5132 0%, #198754 45%, #20c997 100%);
+    color: #ffffff;
+    overflow: hidden;
+    border-radius: 0;
+    box-shadow: 0 10px 30px rgba(15, 81, 50, 0.25);
+}
+.hero-auth::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(circle at 15% 20%, rgba(255,255,255,0.18), transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(0,0,0,0.20),  transparent 50%);
+    pointer-events: none;
+}
+.hero-auth > .container { position: relative; z-index: 1; }
+.hero-auth h1,
+.hero-auth .display-6 {
+    color: #ffffff !important;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.35);
+    font-weight: 800;
+}
+.hero-auth p,
+.hero-auth .text-white-50 {
+    color: rgba(255,255,255,0.92) !important;
+    font-weight: 500;
+}
+.hero-auth .badge.bg-warning {
+    background: #ffc107 !important;
+    color: #1a1a1a !important;
+    font-weight: 700;
+    padding: 0.45em 0.8em;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+}
+.hero-auth .btn-light {
+    background: #ffffff;
+    color: #0f5132 !important;
+    border: 0;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+}
+.hero-auth .btn-light:hover { background: #f1f8f4; color: #0f5132 !important; }
+
+.welcome-avatar {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.18);
+    border: 2px solid rgba(255,255,255,0.7);
+    color: #ffffff;
+    font-size: 2rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-transform: uppercase;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.20);
+}
+
+@media (max-width: 575.98px) {
+    .hero-auth { text-align: center; }
+    .hero-auth .row { row-gap: 1rem; }
+    .welcome-avatar { width: 60px; height: 60px; font-size: 1.6rem; margin: 0 auto; }
+}
