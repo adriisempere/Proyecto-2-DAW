@@ -85,17 +85,14 @@ SELECT 'Punto Limpio Arganzuela', 'Paseo de la Chopera 41', 'Madrid', 'Madrid', 
        SELECT 1 FROM centro_reciclaje WHERE nombre = 'Punto Limpio Arganzuela'
  );
 
--- 4) ACCESO DE ADMINISTRADOR PARA LA DEFENSA/EVALUACIÓN -----------------------
---    Garantiza que existe un administrador con credenciales conocidas para
---    poder probar el alta/edición de centros y la geocodificación:
---        email:       admin@greenpoints.com
---        contraseña:  admin123
---    El hash es bcrypt (password_hash de PHP). Si el admin ya existe, se
---    actualiza su contraseña; si no, se crea.
-UPDATE usuario
-   SET password = '$2y$10$l49M8YVRDuOP2sXxJPWtCuM5Ivm1tgotwLDq3kn5n/kGZoEkAIBcy'
- WHERE email = 'admin@greenpoints.com';
-
+-- 4) ADMINISTRADOR DE ARRANQUE (solo si no existe) ----------------------------
+--    Crea un administrador de demostración SOLO si la base de datos todavía no
+--    tiene uno con ese email. NUNCA modifica la contraseña de un admin ya
+--    existente (eso evita resetear credenciales en cada ejecución).
+--
+--    Si en una base de datos YA existente necesitas restablecer la contraseña
+--    del admin para la evaluación, ejecuta el script de un solo uso:
+--        sql/reset_admin_demo.sql
 INSERT INTO usuario (nombre, email, password, rol, puntos_totales)
 SELECT 'Administrador', 'admin@greenpoints.com',
        '$2y$10$l49M8YVRDuOP2sXxJPWtCuM5Ivm1tgotwLDq3kn5n/kGZoEkAIBcy', 'admin', 0
