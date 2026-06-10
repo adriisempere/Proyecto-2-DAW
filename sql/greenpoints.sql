@@ -124,10 +124,10 @@ SELECT id FROM usuario WHERE email = 'admin@greenpoints.com';
 INSERT INTO centro_reciclaje
   (nombre, direccion, localidad, provincia, codigo_postal, pais, latitud, longitud, tipos_residuos, horario)
 VALUES
-('Punto Limpio Chamberí',   'Calle de Vallehermoso 91',     'Madrid', 'Madrid', '28015', 'España', 40.4395000, -3.7075000, 'Plástico, Papel, Vidrio',        'L-V 09:00-18:00'),
-('Punto Limpio Retiro',     'Avenida de Menéndez Pelayo 1', 'Madrid', 'Madrid', '28009', 'España', 40.4153000, -3.6840000, 'Plástico, Metal, Vidrio',        'L-S 10:00-14:00'),
-('Ecocentro Tetuán',        'Calle de Bravo Murillo 200',   'Madrid', 'Madrid', '28020', 'España', 40.4576000, -3.6967000, 'Vidrio, Papel',                  'L-V 08:00-20:00'),
-('Punto Limpio Arganzuela', 'Paseo de la Chopera 41',       'Madrid', 'Madrid', '28045', 'España', 40.3925000, -3.6975000, 'Plástico, Papel, Vidrio, Metal', 'L-D 08:00-22:00');
+('Punto Limpio Chamberí',   'Calle de Vallehermoso 91',     'Madrid', 'Madrid', '28015', 'España', 40.4399100, -3.7083161, 'Plástico, Papel, Vidrio',        'L-V 09:00-18:00'),
+('Punto Limpio Retiro',     'Avenida de Menéndez Pelayo 1', 'Madrid', 'Madrid', '28009', 'España', 40.4170486, -3.6782667, 'Plástico, Metal, Vidrio',        'L-S 10:00-14:00'),
+('Ecocentro Tetuán',        'Calle de Bravo Murillo 200',   'Madrid', 'Madrid', '28020', 'España', 40.4559772, -3.7021004, 'Vidrio, Papel',                  'L-V 08:00-20:00'),
+('Punto Limpio Arganzuela', 'Paseo de la Chopera 41',       'Madrid', 'Madrid', '28045', 'España', 40.3944754, -3.6991042, 'Plástico, Papel, Vidrio, Metal', 'L-D 08:00-22:00');
 
 -- ====================================================
 --  TABLAS DE RECOMPENSAS — GreenPoints

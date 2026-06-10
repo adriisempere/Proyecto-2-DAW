@@ -42,8 +42,8 @@ UPDATE centro_reciclaje
        provincia     = 'Madrid',
        codigo_postal = '28015',
        pais          = 'España',
-       latitud       = 40.4395000,
-       longitud      = -3.7075000,
+       latitud       = 40.4399100,
+       longitud      = -3.7083161,
        tipos_residuos= 'Plástico, Papel, Vidrio',
        horario       = 'L-V 09:00-18:00'
  WHERE id = 1;
@@ -55,8 +55,8 @@ UPDATE centro_reciclaje
        provincia     = 'Madrid',
        codigo_postal = '28009',
        pais          = 'España',
-       latitud       = 40.4153000,
-       longitud      = -3.6840000,
+       latitud       = 40.4170486,
+       longitud      = -3.6782667,
        tipos_residuos= 'Plástico, Metal, Vidrio',
        horario       = 'L-S 10:00-14:00'
  WHERE id = 2;
@@ -68,8 +68,8 @@ UPDATE centro_reciclaje
        provincia     = 'Madrid',
        codigo_postal = '28020',
        pais          = 'España',
-       latitud       = 40.4576000,
-       longitud      = -3.6967000,
+       latitud       = 40.4559772,
+       longitud      = -3.7021004,
        tipos_residuos= 'Vidrio, Papel',
        horario       = 'L-V 08:00-20:00'
  WHERE id = 3;
@@ -79,7 +79,7 @@ UPDATE centro_reciclaje
 INSERT INTO centro_reciclaje
        (nombre, direccion, localidad, provincia, codigo_postal, pais, latitud, longitud, tipos_residuos, horario)
 SELECT 'Punto Limpio Arganzuela', 'Paseo de la Chopera 41', 'Madrid', 'Madrid', '28045', 'España',
-       40.3925000, -3.6975000, 'Plástico, Papel, Vidrio, Metal', 'L-D 08:00-22:00'
+       40.3944754, -3.6991042, 'Plástico, Papel, Vidrio, Metal', 'L-D 08:00-22:00'
   FROM DUAL
  WHERE NOT EXISTS (
        SELECT 1 FROM centro_reciclaje WHERE nombre = 'Punto Limpio Arganzuela'

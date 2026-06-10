@@ -10,10 +10,10 @@ if ($isLocal) {
 } else {
     // Configuración para InfinityFree
     // Cambia estos valores según tu panel de control
-    define('DB_HOST', 'sql311.infinityfree.com');
-    define('DB_USER', 'if0_41618488');
-    define('DB_PASS', 'Adrianser120719');
-    define('DB_NAME', 'if0_41618488_greenpoints');
+    define('DB_HOST', 'sql111.infinityfree.com');
+    define('DB_USER', 'if0_41609770');
+    define('DB_PASS', 'OllJ5CCGubeoe');
+    define('DB_NAME', 'if0_41609770_greenpoints');
 }
 
 define('DB_CHARSET', 'utf8mb4');
