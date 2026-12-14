@@ -7,13 +7,14 @@ if ($isLocal) {
     define('DB_USER', 'root');
     define('DB_PASS', '');
     define('DB_NAME', 'greenpoints');
+} elseif (is_file(__DIR__ . '/database.local.php')) {
+    // Credenciales del servidor. Este fichero no se sube al repositorio.
+    require __DIR__ . '/database.local.php';
 } else {
-    // Configuración para InfinityFree
-    // Cambia estos valores según tu panel de control
-    define('DB_HOST', 'sql311.infinityfree.com');
-    define('DB_USER', 'if0_41618488');
-    define('DB_PASS', 'Adrianser120719');
-    define('DB_NAME', 'if0_41618488_greenpoints');
+    define('DB_HOST', getenv('DB_HOST') ?: '');
+    define('DB_USER', getenv('DB_USER') ?: '');
+    define('DB_PASS', getenv('DB_PASS') ?: '');
+    define('DB_NAME', getenv('DB_NAME') ?: '');
 }
 
 define('DB_CHARSET', 'utf8mb4');

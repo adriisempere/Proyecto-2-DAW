@@ -29,3 +29,7 @@ tmp/
 
 # Archivos temporales y backups
 *.zip
+
+# Credenciales del servidor y registro de errores
+config/database.local.php
+php-error.log

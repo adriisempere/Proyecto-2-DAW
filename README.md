@@ -111,6 +111,15 @@ http://sempere-greenpoints.infinityfree.me/index.php?action=home
 
 ---
 
+## Configuración en un servidor
+
+En local funciona con los valores de XAMPP. En un servidor, copia `config/database.local.example.php` como
+`config/database.local.php` y pon ahí los datos de la base de datos. Ese fichero no se sube al repositorio.
+
+Proyecto de clase, con aportaciones de dos compañeros además del autor.
+
+---
+
 ## Autor
 
 **Adrián Sempere Serrano** — [GitHub](https://github.com/adriisempere)
